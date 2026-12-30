@@ -1,0 +1,289 @@
+{
+  "desert": {
+    "prefix": "ds_",
+    "sha1": "d7e7d8c358eb845b84fb08f904cc0b95d0a4053d",
+    "output_sha256": "37758f72f8a7a55c03865c17892cdbd80d660e35cc53590ae34773fd02205dc6",
+    "extra_entries": [
+      "003C50",
+      "007ECA",
+      "0089D4",
+      "0089D6",
+      "009206",
+      "0FF86A"
+    ],
+    "jump_tables": {
+      "00F698": {
+        "kind": "long_offset_table",
+        "table": "00F69A",
+        "rel": "00F058",
+        "count": 48
+      }
+    },
+    "patches": {
+      "00C74C": {
+        "imm": "(uint32_t)g_strafe_mul"
+      },
+      "00CA4E": {
+        "imm": "(uint32_t)g_strafe_speed"
+      },
+      "00CA66": {
+        "imm": "(uint32_t)-g_strafe_speed"
+      },
+      "00B3F4": {
+        "imm": "0x140 + g_ws_win"
+      },
+      "00B3FA": {
+        "post": "W16(R.a[1] + 0x3A, R16(R.a[1] + 0x3A) + g_ws_win);"
+      },
+      "00BA54": {
+        "post": "SET_DW(2, R.d[2] - g_ws_win);"
+      },
+      "00BA6C": {
+        "imm": "0xFF48 + g_ws_win"
+      },
+      "00BA22": {
+        "imm": "0x40 + g_ws_ext"
+      },
+      "00BA2E": {
+        "imm": "0x180 + g_ws_ext"
+      },
+      "00BB84": {
+        "imm": "0x40 + g_ws_ext"
+      },
+      "00BB90": {
+        "imm": "0x180 + g_ws_ext"
+      },
+      "00BBA6": {
+        "imm": "0x40 + g_ws_ext"
+      },
+      "00BBB2": {
+        "imm": "0x180 + g_ws_ext"
+      },
+      "00BB48": {
+        "post": "SET_DW(2, R.d[2] - g_ws_win);"
+      },
+      "00BB38": {
+        "imm": "0x140 + g_ws_ext"
+      },
+      "00BB2C": {
+        "post": "W16(R.a[1] + 0x32, R16(R.a[1] + 0x32) + g_ws_ext);"
+      },
+      "00BCBC": {
+        "post": "g_ws_flight_frame = g_frame;"
+      },
+      "00764E": {
+        "post": "g_ws_flight_frame = g_frame;"
+      },
+      "002EC2": {
+        "imm": "(uint32_t)g_start_campaign"
+      },
+      "0088FC": {
+        "post": "if (g_sfx_hook && g_sfx_hook((int)R.d[0])) goto L_008908;"
+      },
+      "00A6F6": {
+        "post": "if (g_damage_hook) R.d[0] = (R.d[0] & 0xFFFF0000u) | (uint16_t)g_damage_hook(R.a[1], R.a[4], (int16_t)R.d[0]);"
+      },
+      "00D678": {
+        "post": "if ((int16_t)R.d[0] < 0 && g_sfx_hook) g_sfx_hook(1100);"
+      },
+      "005BA4": {
+        "post": "{ static unsigned spin_; if (!CC_EQ) spin_ = 0; else if (++spin_ > 120000u) goto L_005BA4; }"
+      },
+      "00890E": {
+        "post": "if (g_music_hook) { int r_ = g_music_hook((int)R.d[0]); g_music_ctx = 0; if (r_ == 1) goto L_0089A4; if (r_ == 2) R.d[0] = 0; }"
+      },
+      "0059C8": {
+        "post": "g_scene_rec = R.a[1];"
+      },
+      "005D0C": {
+        "post": "g_scene_rec = 0;"
+      },
+      "005E36": {
+        "post": "g_music_ctx = 1;"
+      }
+    }
+  },
+  "jungle": {
+    "prefix": "js_",
+    "sha1": "7a7568e39341b1bb218280ee05c2b37c273317b5",
+    "output_sha256": "1def39f2d32d244bd804fb409cea6dfce94d6d766ac3e9c264445d1e9b99fa32",
+    "extra_entries": [
+      "0395DE",
+      "039608",
+      "03962E",
+      "0396A4",
+      "0396AA",
+      "03970A",
+      "03DD36",
+      "03DD88",
+      "03DE34",
+      "03DEA2",
+      "03E61A",
+      "03E61C",
+      "03EFEE"
+    ],
+    "jump_tables": {},
+    "patches": {
+      "0401DE": {
+        "imm": "0x140 + g_ws_win"
+      },
+      "0401E4": {
+        "post": "W16(R.a[1] + 0x3A, R16(R.a[1] + 0x3A) + g_ws_win);"
+      },
+      "04081E": {
+        "post": "SET_DW(2, R.d[2] - g_ws_win);"
+      },
+      "040836": {
+        "imm": "0xFF48 + g_ws_win"
+      },
+      "0407E8": {
+        "imm": "0x40 + g_ws_ext"
+      },
+      "0407F4": {
+        "imm": "0x180 + g_ws_ext"
+      },
+      "0406BA": {
+        "imm": "0x40 + g_ws_ext"
+      },
+      "0406C6": {
+        "imm": "0x180 + g_ws_ext"
+      },
+      "0406DC": {
+        "imm": "0x40 + g_ws_ext"
+      },
+      "0406E8": {
+        "imm": "0x180 + g_ws_ext"
+      },
+      "04067E": {
+        "post": "SET_DW(2, R.d[2] - g_ws_win);"
+      },
+      "04066E": {
+        "imm": "0x141 + g_ws_ext"
+      },
+      "040662": {
+        "post": "W16(R.a[1] + 0x32, R16(R.a[1] + 0x32) + g_ws_ext);"
+      },
+      "0405AE": {
+        "post": "g_ws_flight_frame = g_frame;"
+      },
+      "03D412": {
+        "post": "g_ws_flight_frame = g_frame;"
+      },
+      "038C90": {
+        "imm": "(uint32_t)g_start_campaign"
+      },
+      "0429B8": {
+        "post": "if (g_damage_hook) R.d[0] = (R.d[0] & 0xFFFF0000u) | (uint16_t)g_damage_hook(R.a[5], R.a[4], (int16_t)R.d[0]);"
+      },
+      "043660": {
+        "imm": "(uint32_t)((R.d[7] & 0xC) ? 0x12C : 0x12C * g_strafe_mul / 0x80)"
+      },
+      "043872": {
+        "imm": "(uint32_t)((R.d[7] & 0xC) ? 0xC00 : g_strafe_speed)"
+      },
+      "043890": {
+        "imm": "(uint32_t)((R.d[7] & 0xC) ? -0xC00 : -g_strafe_speed)"
+      },
+      "044302": {
+        "post": "if (g_strafe_mul != 0x80) { R.d[2] = (uint32_t)(int32_t)((int64_t)(int32_t)R.d[2] * g_strafe_mul / 0x80); R.d[3] = (uint32_t)(int32_t)((int64_t)(int32_t)R.d[3] * g_strafe_mul / 0x80); }"
+      },
+      "044BD4": {
+        "post": "if (g_fire_hook) g_fire_hook(R.a[0], R.a[3]);"
+      },
+      "0012EC": {
+        "post": "if (g_music_hook) { int r_ = g_music_hook((int)(uint8_t)R.d[0]); g_music_ctx = 0; if (r_ == 1) goto L_001304; if (r_ == 2) SET_DB(0, 0); }"
+      }
+    }
+  },
+  "urban": {
+    "prefix": "us_",
+    "sha1": "897a8f6a08d6d7d6e5316f8047532b3e4603e705",
+    "output_sha256": "323d40b8e5895b5d3202ae02b73d88de312267881dff7d912867c97d1373a1f4",
+    "extra_entries": [
+      "002300",
+      "002334",
+      "002418",
+      "00247E",
+      "0024C8",
+      "007536",
+      "007574",
+      "0075A4",
+      "0075FA",
+      "007D78",
+      "007D7A",
+      "00A0BE"
+    ],
+    "jump_tables": {},
+    "patches": {
+      "008FA6": {
+        "imm": "0x140 + g_ws_win"
+      },
+      "008FAC": {
+        "post": "W16(R.a[1] + 0x3A, R16(R.a[1] + 0x3A) + g_ws_win);"
+      },
+      "0095E6": {
+        "post": "SET_DW(2, R.d[2] - g_ws_win);"
+      },
+      "0095FE": {
+        "imm": "0xFF48 + g_ws_win"
+      },
+      "0095B0": {
+        "imm": "0x40 + g_ws_ext"
+      },
+      "0095BC": {
+        "imm": "0x180 + g_ws_ext"
+      },
+      "009482": {
+        "imm": "0x40 + g_ws_ext"
+      },
+      "00948E": {
+        "imm": "0x180 + g_ws_ext"
+      },
+      "0094A4": {
+        "imm": "0x40 + g_ws_ext"
+      },
+      "0094B0": {
+        "imm": "0x180 + g_ws_ext"
+      },
+      "009446": {
+        "post": "SET_DW(2, R.d[2] - g_ws_win);"
+      },
+      "009436": {
+        "imm": "0x141 + g_ws_ext"
+      },
+      "00942A": {
+        "post": "W16(R.a[1] + 0x32, R16(R.a[1] + 0x32) + g_ws_ext);"
+      },
+      "009376": {
+        "post": "g_ws_flight_frame = g_frame;"
+      },
+      "006ABC": {
+        "post": "g_ws_flight_frame = g_frame;"
+      },
+      "0018CE": {
+        "imm": "(uint32_t)g_start_campaign"
+      },
+      "00CAAC": {
+        "post": "if (g_damage_hook) R.d[0] = (R.d[0] & 0xFFFF0000u) | (uint16_t)g_damage_hook(R.a[5], R.a[4], (int16_t)R.d[0]);"
+      },
+      "00D880": {
+        "imm": "(uint32_t)((R.d[7] & 0xC) ? 0x159 : 0x159 * g_strafe_mul / 0x80)"
+      },
+      "00DADE": {
+        "imm": "(uint32_t)((R.d[7] & 0xC) ? 0x159 : 0x159 * g_strafe_mul / 0x80)"
+      },
+      "00DD9C": {
+        "imm": "(uint32_t)((R.d[7] & 0xC) ? 0xC00 : g_strafe_speed)"
+      },
+      "00DDBA": {
+        "imm": "(uint32_t)((R.d[7] & 0xC) ? -0xC00 : -g_strafe_speed)"
+      },
+      "00F438": {
+        "post": "if (g_fire_hook) g_fire_hook(R.a[0], R.a[3]);"
+      },
+      "000822": {
+        "post": "if (g_music_hook) { int r_ = g_music_hook((int)(int16_t)R.d[0]); g_music_ctx = 0; if (r_ == 1) goto L_000896; if (r_ == 2) SET_DW(0, 0); }"
+      }
+    }
+  }
+}

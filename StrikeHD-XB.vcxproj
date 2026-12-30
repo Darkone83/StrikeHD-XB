@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\audio.cpp" />
+    <ClCompile Include="src\bench.cpp" />
+    <ClCompile Include="src\display.cpp" />
+    <ClCompile Include="src\ftol.cpp" />
+    <ClCompile Include="src\input.cpp" />
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\video.cpp" />
+    <ClCompile Include="generated\jungle\jungle_recomp_0.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="generated\jungle\jungle_recomp_1.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="generated\jungle\jungle_recomp_2.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="generated\jungle\jungle_recomp_table.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\core\sxp.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="generated\urban\urban_recomp_0.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="generated\urban\urban_recomp_1.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="generated\urban\urban_recomp_2.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="generated\urban\urban_recomp_table.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\launcher.cpp" />
+    <ClCompile Include="generated\desert\recomp_0.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="generated\desert\recomp_1.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="generated\desert\recomp_2.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="generated\desert\recomp_table.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\core\desert_game.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\core\hw\genesis.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\core\hw\sound.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\core\hw\vdp_render.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\core\hw\ym2612_ymfm.cpp">
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\core\hw\z80.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\core\runtime\cpu.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\core\strike_world.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\core\util\sha1.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard />
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /std:c11 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\core\ymfm\ymfm_opn.cpp">
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <ExceptionHandling>false</ExceptionHandling>
+      <WarningLevel>Level2</WarningLevel>
+      <AdditionalOptions>/bigobj /utf-8 /Zc:threadSafeInit- %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\bench.h" />
+    <ClInclude Include="src\stalls.h" />
+    <ClInclude Include="src\platform.h" />
+    <ClInclude Include="src\edge_shader.h" />
+    <ClInclude Include="generated\jungle\jungle_recomp_decls.h" />
+    <ClInclude Include="src\core\sxp.h" />
+    <ClInclude Include="generated\urban\urban_recomp_decls.h" />
+    <ClInclude Include="src\launcher.h" />
+    <ClInclude Include="src\playback.h" />
+    <ClInclude Include="generated\desert\recomp_decls.h" />
+    <ClInclude Include="src\core\desert_game.h" />
+    <ClInclude Include="src\core\tick_trace.h" />
+    <ClInclude Include="src\core\hw\genesis.h" />
+    <ClInclude Include="src\core\hw\sound.h" />
+    <ClInclude Include="src\core\hw\vdp_render.h" />
+    <ClInclude Include="src\core\hw\ym2612.h" />
+    <ClInclude Include="src\core\hw\z80.h" />
+    <ClInclude Include="src\core\runtime\cpu.h" />
+    <ClInclude Include="src\core\rx_types.h" />
+    <ClInclude Include="src\core\strike_engine.h" />
+    <ClInclude Include="src\core\util\sha1.h" />
+    <ClInclude Include="src\core\ymfm\ymfm.h" />
+    <ClInclude Include="src\core\ymfm\ymfm_fm.h" />
+    <ClInclude Include="src\core\ymfm\ymfm_fm.ipp" />
+    <ClInclude Include="src\core\ymfm\ymfm_opn.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="generated\collection.h" />
+    <None Include="src\glyphs.inc" />
+    <None Include="images\titleimage.png" />
+    <None Include="images\launch.rgb" />
+    <None Include="tools\Prepare.cmd" />
+    <None Include="tools\prepare.py" />
+    <None Include="tools\packer.py" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{072571C5-AB05-4D89-9C34-06032BDDA02A}</ProjectGuid>
+    <RootNamespace>StrikeHDXB</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>StrikeHD-XB</ProjectName>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <!-- Auto-select toolset based on Visual Studio version -->
+    <PlatformToolset Condition="'$(VisualStudioVersion)' == '16.0'">v142</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' == '17.0'">v143</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' == '18.0'">v145</PlatformToolset>
+    <!-- Fallback to v142 if none match -->
+    <PlatformToolset Condition="'$(PlatformToolset)' == ''">v142</PlatformToolset>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <!-- Auto-select toolset based on Visual Studio version -->
+    <PlatformToolset Condition="'$(VisualStudioVersion)' == '16.0'">v142</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' == '17.0'">v143</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' == '18.0'">v145</PlatformToolset>
+    <!-- Fallback to v142 if none match -->
+    <PlatformToolset Condition="'$(PlatformToolset)' == ''">v142</PlatformToolset>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros">
+    <StrikeAllow720p Condition="'$(StrikeAllow720p)'==''">1</StrikeAllow720p>
+    <RXDK_LIBS Condition="'$(RXDK_LIBS)'!=''">$([MSBuild]::EnsureTrailingSlash('$(RXDK_LIBS)'))</RXDK_LIBS>
+    <IntDir>$(ProjectDir)obj\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <IncludePath>$(VC_IncludePath);$(RXDK_LIBS)include</IncludePath>
+    <ExternalIncludePath>$(RXDK_LIBS)include</ExternalIncludePath>
+    <LibraryWPath />
+    <SourcePath />
+    <ExcludePath>$(CommonExcludePath);$(VC_ExecutablePath_x86);$(RXDK_LIBS)lib</ExcludePath>
+    <ReferencePath>$(RXDK_LIBS)lib</ReferencePath>
+    <LibraryPath>$(RXDK_LIBS)lib</LibraryPath>
+    <OutDir>$(ProjectDir)$(Configuration)\</OutDir>
+    <LinkIncremental>false</LinkIncremental>
+    <PostBuildEventUseInBuild>true</PostBuildEventUseInBuild>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <IncludePath>$(VC_IncludePath);$(RXDK_LIBS)include</IncludePath>
+    <ExternalIncludePath>$(RXDK_LIBS)include</ExternalIncludePath>
+    <LibraryWPath />
+    <SourcePath />
+    <ExcludePath>$(CommonExcludePath);$(VC_ExecutablePath_x86);$(RXDK_LIBS)lib</ExcludePath>
+    <ReferencePath>$(RXDK_LIBS)lib</ReferencePath>
+    <LibraryPath>$(RXDK_LIBS)lib</LibraryPath>
+    <OutDir>$(ProjectDir)$(Configuration)\</OutDir>
+    <LinkIncremental>false</LinkIncremental>
+    <PostBuildEventUseInBuild>true</PostBuildEventUseInBuild>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)src\core;$(ProjectDir)src\core\ymfm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>XBOX;_XBOX;STRIKE_ALLOW_720P=$(StrikeAllow720p);_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>false</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <EnableEnhancedInstructionSet>StreamingSIMDExtensions</EnableEnhancedInstructionSet>
+      <SupportJustMyCode>false</SupportJustMyCode>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <Optimization>Disabled</Optimization>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>xboxkrnl.lib;libcmtd.lib;xapilibd.lib;d3d8d.lib;d3dx8d.lib;xgraphics.lib;dsound.lib</AdditionalDependencies>
+      <IgnoreAllDefaultLibraries>true</IgnoreAllDefaultLibraries>
+      <BaseAddress>
+      </BaseAddress>
+      <IgnoreSpecificDefaultLibraries>
+      </IgnoreSpecificDefaultLibraries>
+      <GenerateMapFile>true</GenerateMapFile>
+      <FixedBaseAddress>false</FixedBaseAddress>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <AdditionalOptions>/ignore:4254 %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+    <PostBuildEvent>
+      <Message>Creating Xbox Image...</Message>
+      <Command>setlocal DisableDelayedExpansion
+if exist "$(OutDir)$(TargetName).xbe" del /q "$(OutDir)$(TargetName).xbe"
+if exist "$(OutDir)$(TargetName).xbe" (echo Cannot replace "$(OutDir)$(TargetName).xbe" &amp; exit /b 1)
+if exist "$(OutDir)Build\$(ProjectName)\default.xbe" del /q "$(OutDir)Build\$(ProjectName)\default.xbe"
+if exist "$(OutDir)Build\$(ProjectName)\default.xbe" (echo Cannot replace "$(OutDir)Build\$(ProjectName)\default.xbe" &amp; exit /b 1)
+if exist "$(OutDir)XISO\$(ProjectName).iso" del /q "$(OutDir)XISO\$(ProjectName).iso"
+if exist "$(OutDir)XISO\$(ProjectName).iso" (echo Cannot replace "$(OutDir)XISO\$(ProjectName).iso" &amp; exit /b 1)
+echo [RXDK] Patching "$(OutDir)$(TargetFileName)"
+"$(RXDK_LIBS)bin\patchSubsystem.exe" -i="$(OutDir)$(TargetFileName)" -s=0x000E
+if errorlevel 1 (echo patchSubsystem.exe failed &amp; exit /b 1)
+echo [RXDK] Creating "$(OutDir)$(TargetName).xbe"
+"$(RXDK_LIBS)bin\imagebld.exe" /in:"$(OutDir)$(TargetFileName)" /out:"$(OutDir)$(TargetName).xbe" /nologo /stack:65536 /debug /nolibwarn /testid:"0x54520026" /testname:"Strike HD XB r0.3.7"
+if errorlevel 1 (echo imagebld.exe failed &amp; exit /b 1)
+if not exist "$(OutDir)$(TargetName).xbe" (echo Missing Xbox output "$(OutDir)$(TargetName).xbe" &amp; exit /b 1)
+for %%F in ("$(OutDir)$(TargetName).xbe") do if %%~zF EQU 0 (echo Empty Xbox output "$(OutDir)$(TargetName).xbe" &amp; exit /b 1)
+if not exist "$(OutDir)Build\$(ProjectName)" mkdir "$(OutDir)Build\$(ProjectName)"
+if not exist "$(OutDir)Build\$(ProjectName)" (echo Cannot create "$(OutDir)Build\$(ProjectName)" &amp; exit /b 1)
+call "$(ProjectDir)tools\Prepare.cmd" --stage "$(OutDir)Build\$(ProjectName)"
+if errorlevel 1 (echo Failed to stage private Xbox content &amp; exit /b 1)
+COPY /Y "$(OutDir)$(TargetName).xbe" "$(OutDir)Build\$(ProjectName)\default.xbe"
+if errorlevel 1 (echo default.xbe copy failed &amp; exit /b 1)
+if not exist "$(OutDir)Build\$(ProjectName)\default.xbe" (echo Missing Xbox output "$(OutDir)Build\$(ProjectName)\default.xbe" &amp; exit /b 1)
+for %%F in ("$(OutDir)Build\$(ProjectName)\default.xbe") do if %%~zF EQU 0 (echo Empty Xbox output "$(OutDir)Build\$(ProjectName)\default.xbe" &amp; exit /b 1)
+if not exist "$(OutDir)XISO" mkdir "$(OutDir)XISO"
+if not exist "$(OutDir)XISO" (echo Cannot create XISO directory &amp; exit /b 1)
+echo [RXDK] Packing "$(OutDir)XISO\$(ProjectName).iso"
+"$(RXDK_LIBS)bin\xdvdfs.exe" pack "$(OutDir)Build\$(ProjectName)" "$(OutDir)XISO\$(ProjectName).iso"
+if errorlevel 1 (echo xdvdfs.exe failed &amp; exit /b 1)
+if not exist "$(OutDir)XISO\$(ProjectName).iso" (echo Missing Xbox output "$(OutDir)XISO\$(ProjectName).iso" &amp; exit /b 1)
+for %%F in ("$(OutDir)XISO\$(ProjectName).iso") do if %%~zF EQU 0 (echo Empty Xbox output "$(OutDir)XISO\$(ProjectName).iso" &amp; exit /b 1)
+echo [RXDK] HDD  "$(OutDir)Build\$(ProjectName)\default.xbe"
+echo [RXDK] XISO "$(OutDir)XISO\$(ProjectName).iso"
+endlocal</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)src\core;$(ProjectDir)src\core\ymfm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>XBOX;_XBOX;STRIKE_ALLOW_720P=$(StrikeAllow720p);NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>false</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <EnableEnhancedInstructionSet>StreamingSIMDExtensions</EnableEnhancedInstructionSet>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>xboxkrnl.lib;libcmt.lib;xapilib.lib;d3d8.lib;d3dx8.lib;xgraphics.lib;dsound.lib</AdditionalDependencies>
+      <IgnoreAllDefaultLibraries>true</IgnoreAllDefaultLibraries>
+      <BaseAddress>
+      </BaseAddress>
+      <IgnoreSpecificDefaultLibraries>
+      </IgnoreSpecificDefaultLibraries>
+      <GenerateMapFile>true</GenerateMapFile>
+      <FixedBaseAddress>false</FixedBaseAddress>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <AdditionalOptions>/ignore:4254 %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+    <PostBuildEvent>
+      <Message>Creating Xbox Image...</Message>
+      <Command>setlocal DisableDelayedExpansion
+if exist "$(OutDir)$(TargetName).xbe" del /q "$(OutDir)$(TargetName).xbe"
+if exist "$(OutDir)$(TargetName).xbe" (echo Cannot replace "$(OutDir)$(TargetName).xbe" &amp; exit /b 1)
+if exist "$(OutDir)Build\$(ProjectName)\default.xbe" del /q "$(OutDir)Build\$(ProjectName)\default.xbe"
+if exist "$(OutDir)Build\$(ProjectName)\default.xbe" (echo Cannot replace "$(OutDir)Build\$(ProjectName)\default.xbe" &amp; exit /b 1)
+if exist "$(OutDir)XISO\$(ProjectName).iso" del /q "$(OutDir)XISO\$(ProjectName).iso"
+if exist "$(OutDir)XISO\$(ProjectName).iso" (echo Cannot replace "$(OutDir)XISO\$(ProjectName).iso" &amp; exit /b 1)
+echo [RXDK] Patching "$(OutDir)$(TargetFileName)"
+"$(RXDK_LIBS)bin\patchSubsystem.exe" -i="$(OutDir)$(TargetFileName)" -s=0x000E
+if errorlevel 1 (echo patchSubsystem.exe failed &amp; exit /b 1)
+set "StrikeArt="
+if exist "$(ProjectDir)images\titleimage.png" (
+    if exist "$(OutDir)titleimage.xbx" del /q "$(OutDir)titleimage.xbx"
+    if exist "$(OutDir)titleimage.xbx" (echo Cannot replace "$(OutDir)titleimage.xbx" &amp; exit /b 1)
+    COPY /Y "$(ProjectDir)images\titleimage.png" "$(OutDir)titleimage.png" &gt;NUL
+    if errorlevel 1 (echo Title image copy failed &amp; exit /b 1)
+    ECHO Texture MyTex &gt; "$(OutDir)titleimage.rdf"
+    ECHO { &gt;&gt; "$(OutDir)titleimage.rdf"
+    ECHO Source titleimage.png &gt;&gt; "$(OutDir)titleimage.rdf"
+    ECHO Format D3DFMT_DXT1 &gt;&gt; "$(OutDir)titleimage.rdf"
+    ECHO Width 128 &gt;&gt; "$(OutDir)titleimage.rdf"
+    ECHO Height 128 &gt;&gt; "$(OutDir)titleimage.rdf"
+    ECHO } &gt;&gt; "$(OutDir)titleimage.rdf"
+    "$(RXDK_LIBS)bin\bundler.exe" "$(OutDir)titleimage.rdf" -o "$(OutDir)titleimage.xbx"
+    if errorlevel 1 (echo bundler.exe failed &amp; exit /b 1)
+    if not exist "$(OutDir)titleimage.xbx" (echo Missing Xbox output "$(OutDir)titleimage.xbx" &amp; exit /b 1)
+    for %%F in ("$(OutDir)titleimage.xbx") do if %%~zF EQU 0 (echo Empty Xbox output "$(OutDir)titleimage.xbx" &amp; exit /b 1)
+    if exist "$(OutDir)titleimage.rdf" del /q "$(OutDir)titleimage.rdf"
+    if exist "$(OutDir)titleimage.h" del /q "$(OutDir)titleimage.h"
+    set StrikeArt=/titleimage:"$(OutDir)titleimage.xbx" /defaultsaveimage:"$(OutDir)titleimage.xbx"
+)
+echo [RXDK] Creating "$(OutDir)$(TargetName).xbe"
+"$(RXDK_LIBS)bin\imagebld.exe" /in:"$(OutDir)$(TargetFileName)" /out:"$(OutDir)$(TargetName).xbe" /nologo /stack:65536 /debug /nolibwarn /testid:"0x54520026" /testname:"Strike HD XB r0.3.7" %StrikeArt%
+if errorlevel 1 (echo imagebld.exe failed &amp; exit /b 1)
+if not exist "$(OutDir)$(TargetName).xbe" (echo Missing Xbox output "$(OutDir)$(TargetName).xbe" &amp; exit /b 1)
+for %%F in ("$(OutDir)$(TargetName).xbe") do if %%~zF EQU 0 (echo Empty Xbox output "$(OutDir)$(TargetName).xbe" &amp; exit /b 1)
+if not exist "$(OutDir)Build\$(ProjectName)" mkdir "$(OutDir)Build\$(ProjectName)"
+if not exist "$(OutDir)Build\$(ProjectName)" (echo Cannot create "$(OutDir)Build\$(ProjectName)" &amp; exit /b 1)
+call "$(ProjectDir)tools\Prepare.cmd" --stage "$(OutDir)Build\$(ProjectName)"
+if errorlevel 1 (echo Failed to stage private Xbox content &amp; exit /b 1)
+COPY /Y "$(OutDir)$(TargetName).xbe" "$(OutDir)Build\$(ProjectName)\default.xbe"
+if errorlevel 1 (echo default.xbe copy failed &amp; exit /b 1)
+if not exist "$(OutDir)Build\$(ProjectName)\default.xbe" (echo Missing Xbox output "$(OutDir)Build\$(ProjectName)\default.xbe" &amp; exit /b 1)
+for %%F in ("$(OutDir)Build\$(ProjectName)\default.xbe") do if %%~zF EQU 0 (echo Empty Xbox output "$(OutDir)Build\$(ProjectName)\default.xbe" &amp; exit /b 1)
+if not exist "$(OutDir)XISO" mkdir "$(OutDir)XISO"
+if not exist "$(OutDir)XISO" (echo Cannot create XISO directory &amp; exit /b 1)
+echo [RXDK] Packing "$(OutDir)XISO\$(ProjectName).iso"
+"$(RXDK_LIBS)bin\xdvdfs.exe" pack "$(OutDir)Build\$(ProjectName)" "$(OutDir)XISO\$(ProjectName).iso"
+if errorlevel 1 (echo xdvdfs.exe failed &amp; exit /b 1)
+if not exist "$(OutDir)XISO\$(ProjectName).iso" (echo Missing Xbox output "$(OutDir)XISO\$(ProjectName).iso" &amp; exit /b 1)
+for %%F in ("$(OutDir)XISO\$(ProjectName).iso") do if %%~zF EQU 0 (echo Empty Xbox output "$(OutDir)XISO\$(ProjectName).iso" &amp; exit /b 1)
+echo [RXDK] HDD  "$(OutDir)Build\$(ProjectName)\default.xbe"
+echo [RXDK] XISO "$(OutDir)XISO\$(ProjectName).iso"
+endlocal</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <Target Name="CheckRXDK" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(RXDK_LIBS)'=='' Or !Exists('$(RXDK_LIBS)include\xtl.h') Or !Exists('$(RXDK_LIBS)lib\xboxkrnl.lib')" Text="Set RXDK_LIBS to your Xbox SDK root and reopen Visual Studio." />
+    <Error Condition="!Exists('$(RXDK_LIBS)bin\patchSubsystem.exe') Or !Exists('$(RXDK_LIBS)bin\imagebld.exe')" Text="Missing RXDK patchSubsystem.exe or imagebld.exe." />
+    <Error Condition="!Exists('$(RXDK_LIBS)bin\xdvdfs.exe')" Text="Missing RXDK bin\xdvdfs.exe. The post-build event uses it to create the Xbox ISO." />
+    <Error Condition="'$(Configuration)'=='Release' And Exists('$(ProjectDir)images\titleimage.png') And !Exists('$(RXDK_LIBS)bin\bundler.exe')" Text="Release title art needs RXDK bin\bundler.exe." />
+    <Error Condition="'$(StrikeAllow720p)'!='0' And '$(StrikeAllow720p)'!='1'" Text="StrikeAllow720p accepts 0 or 1." />
+  </Target>
+  <Target Name="StageStrikeCollection" AfterTargets="CheckRXDK" Condition="'$(DesignTimeBuild)'!='true'">
+    <Error Condition="!Exists('$(ProjectDir)images\launch.rgb') Or !Exists('$(ProjectDir)images\titleimage.png')" Text="Restore the launcher artwork under images." />
+    <Exec WorkingDirectory="$(ProjectDir)" Command="call &quot;$(ProjectDir)tools\Prepare.cmd&quot; --check" />
+  </Target>
+</Project>
