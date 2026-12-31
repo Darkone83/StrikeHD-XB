@@ -1,5 +1,15 @@
 #include "z80.h"
 
+extern uint8_t g_zram[0x2000];
+
+#if defined(_MSC_VER)
+#define HOT static __forceinline
+#elif defined(__GNUC__)
+#define HOT static inline __attribute__((always_inline))
+#else
+#define HOT static inline
+#endif
+
 // MARK: timings
 static const uint8_t cyc_00[256] = {4, 10, 7, 6, 4, 4, 7, 4, 4, 11, 7, 6, 4, 4,
     7, 4, 8, 10, 7, 6, 4, 4, 7, 4, 12, 11, 7, 6, 4, 4, 7, 4, 7, 10, 16, 6, 4, 4,
@@ -45,22 +55,56 @@ static const uint8_t cyc_ddfd[256] = {4, 4, 4, 4, 4, 4, 4, 4, 4, 15, 4, 4, 4, 4,
 // get bit "n" of number "val"
 #define GET_BIT(n, val) (((val) >> (n)) & 1)
 
-static inline uint8_t rb(z80* const z, uint16_t addr) {
+// An earlier state to compare with, plus every RAM byte changed since then.
+enum { LOOP_LOG = 8, LOOP_FIRST = 4, LOOP_LAST = 256 };
+static struct {
+  z80 at;
+  bool valid, status;
+  unsigned steps, power, logged;
+  struct { uint16_t addr; uint8_t old; } log[LOOP_LOG];
+} loop;
+
+void z80_disturb(void) {
+  loop.valid = 0;
+}
+
+// Sound RAM and its mirror cover almost every access, so skip the callback.
+HOT uint8_t rb(z80* const z, uint16_t addr) {
+  if (addr < 0x4000) return g_zram[addr & 0x1FFF];
+  if (addr < 0x6000) loop.status = 1;
   return z->read_byte(z->userdata, addr);
 }
 
+static void log_change(uint16_t addr) {
+  unsigned i;
+  for (i = 0; i < loop.logged; ++i)
+    if (loop.log[i].addr == addr) return;
+  if (i == LOOP_LOG) { loop.valid = 0; return; }
+  loop.log[i].addr = addr;
+  loop.log[i].old = g_zram[addr];
+  loop.logged = i + 1;
+}
+
 static inline void wb(z80* const z, uint16_t addr, uint8_t val) {
+  if (addr < 0x4000) {
+    addr &= 0x1FFF;
+    if (g_zram[addr] == val) return;
+    if (loop.valid) log_change(addr);
+    g_zram[addr] = val;
+    return;
+  }
+  loop.valid = 0;
   z->write_byte(z->userdata, addr, val);
 }
 
-static inline uint16_t rw(z80* const z, uint16_t addr) {
-  return (z->read_byte(z->userdata, addr + 1) << 8) |
-         z->read_byte(z->userdata, addr);
+HOT uint16_t rw(z80* const z, uint16_t addr) {
+  const uint8_t high = rb(z, (uint16_t)(addr + 1));
+  return (uint16_t)(high << 8 | rb(z, addr));
 }
 
 static inline void ww(z80* const z, uint16_t addr, uint16_t val) {
-  z->write_byte(z->userdata, addr, val & 0xFF);
-  z->write_byte(z->userdata, addr + 1, val >> 8);
+  wb(z, addr, val & 0xFF);
+  wb(z, (uint16_t)(addr + 1), val >> 8);
 }
 
 static inline void pushw(z80* const z, uint16_t val) {
@@ -73,11 +117,11 @@ static inline uint16_t popw(z80* const z) {
   return rw(z, z->sp - 2);
 }
 
-static inline uint8_t nextb(z80* const z) {
+HOT uint8_t nextb(z80* const z) {
   return rb(z, z->pc++);
 }
 
-static inline uint16_t nextw(z80* const z) {
+HOT uint16_t nextw(z80* const z) {
   z->pc += 2;
   return rw(z, z->pc - 2);
 }
@@ -134,7 +178,7 @@ static inline void set_f(z80* const z, uint8_t val) {
 }
 
 // increments R, keeping the highest byte intact
-static inline void inc_r(z80* const z) {
+HOT void inc_r(z80* const z) {
   z->r = (z->r & 0x80) | ((z->r + 1) & 0x7f);
 }
 
@@ -148,12 +192,7 @@ static inline bool carry(int bit_no, uint16_t a, uint16_t b, bool cy) {
 
 // returns the parity of byte: 0 if number of 1 bits in `val` is odd, else 1
 static inline bool parity(uint8_t val) {
-  uint8_t nb_one_bits = 0;
-  for (int i = 0; i < 8; i++) {
-    nb_one_bits += ((val >> i) & 1);
-  }
-
-  return (nb_one_bits & 1) == 0;
+  return !((0x6996 >> ((val ^ (val >> 4)) & 15)) & 1);
 }
 
 static void exec_opcode(z80* const z, uint8_t opcode);
@@ -644,9 +683,10 @@ static inline uint16_t displace(
   return addr;
 }
 
-static inline void process_interrupts(z80* const z) {
+HOT void process_interrupts(z80* const z) {
   // "When an EI instruction is executed, any pending interrupt request
   // is not accepted until after the instruction following EI is executed."
+  if (!(z->iff_delay | z->nmi_pending | z->int_pending)) return;
   if (z->iff_delay > 0) {
     z->iff_delay -= 1;
     if (z->iff_delay == 0) {
@@ -759,7 +799,7 @@ void z80_init(z80* const z) {
 }
 
 // executes the next instruction in memory + handles interrupts
-void z80_step(z80* const z) {
+HOT void step(z80* const z) {
   if (z->halted) {
     exec_opcode(z, 0x00);
   } else {
@@ -768,6 +808,82 @@ void z80_step(z80* const z) {
   }
 
   process_interrupts(z);
+}
+
+void z80_step(z80* const z) {
+  step(z);
+}
+
+static bool same_state(const z80* const z) {
+  if (z->pc != loop.at.pc) return 0;
+  if (memcmp(&z->pc, &loop.at.pc, sizeof *z - offsetof(z80, pc))) return 0;
+  for (unsigned i = 0; i < loop.logged; ++i)
+    if (g_zram[loop.log[i].addr] != loop.log[i].old) return 0;
+  return 1;
+}
+
+static void remember(const z80* const z, unsigned power) {
+  loop.at = *z;
+  loop.valid = 1;
+  loop.status = 0;
+  loop.steps = loop.logged = 0;
+  loop.power = power;
+}
+
+uint32_t z80_run(z80* const z, uint32_t stop, uint32_t horizon,
+                 uint32_t (*status_room)(void)) {
+  const unsigned long begin = z->cyc;
+  uint32_t done = 0;
+  while (done < stop) {
+    const uint16_t before = z->pc;
+    const uint32_t previous = done;
+    step(z);
+    done = (uint32_t)(z->cyc - begin);
+    // Every loop has at least one step that does not move forward.
+    if (z->pc > before) continue;
+    // A taken DJNZ costs 13 cycles. HALT and interrupt dispatch can also
+    // leave PC pointing at a DJNZ without executing that branch.
+    if (before < 0x2000 && g_zram[before] == 0x10 && done - previous == 13 &&
+        z->b > 1 && !z->iff_delay &&
+        (z->pc == before || (z->pc + 1 == before && !g_zram[z->pc]))) {
+      // DJNZ to itself, or to one NOP in front of it, is a plain delay. Only
+      // B, R and time change. Leave the last pass to run normally.
+      const uint32_t pass = z->pc == before ? 13 : 17;
+      uint32_t n = z->b - 1;
+      if (done >= horizon) continue;
+      if (n > (horizon - 1 - done) / pass) n = (horizon - 1 - done) / pass;
+      if (z->int_pending || z->nmi_pending) continue;
+      z->b = (uint8_t)(z->b - n);
+      z->r = (uint8_t)((z->r & 0x80) | ((z->r + n * (pass == 13 ? 1 : 2)) & 0x7F));
+      z->cyc += n * pass;
+      done += n * pass;
+      continue;
+    }
+    if (!loop.valid) {
+      remember(z, LOOP_FIRST);
+    } else if (same_state(z)) {
+      const uint32_t period = (uint32_t)(z->cyc - loop.at.cyc);
+      const uint8_t refresh = (uint8_t)(z->r - loop.at.r);
+      uint32_t room = horizon;
+      if (loop.status) {
+        const uint32_t quiet = status_room();
+        if (quiet < room) room = quiet;
+      }
+      if (done < room && period < room - done) {
+        const uint32_t n = (room - 1 - done) / period;
+        z->cyc += n * period;
+        z->r = (uint8_t)((z->r & 0x80) | ((z->r + n * refresh) & 0x7F));
+        done += n * period;
+      }
+      loop.at.cyc = z->cyc;
+      loop.at.r = z->r;
+    } else if (++loop.steps >= loop.power) {
+      // Compare with a later state, doubling the distance up to a limit.
+      // This finds a loop of any length without knowing where it starts.
+      remember(z, loop.power < LOOP_LAST ? 2 * loop.power : loop.power);
+    }
+  }
+  return done;
 }
 
 // function to call when an NMI is to be serviced
@@ -1513,7 +1629,8 @@ void exec_opcode_ed(z80* const z, uint8_t opcode) {
   inc_r(z);
   switch (opcode) {
   case 0x47: z->i = z->a; break; // ld i,a
-  case 0x4F: z->r = z->a; break; // ld r,a
+  // Loop detection extrapolates R only while the program leaves it alone.
+  case 0x4F: loop.valid = 0; z->r = z->a; break; // ld r,a
 
   case 0x57:
     z->a = z->i;
@@ -1525,6 +1642,7 @@ void exec_opcode_ed(z80* const z, uint8_t opcode) {
     break; // ld a,i
 
   case 0x5F:
+    loop.valid = 0;
     z->a = z->r;
     z->sf = z->a >> 7;
     z->zf = z->a == 0;

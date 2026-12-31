@@ -145,7 +145,7 @@ static bool gameTextures(bool useLinear) {
 static void openScaler() {
     const int w=g_sw>640 ? 1792 : 1088, h=904;
     if (FAILED(g_dev->CreateTexture(w,h,1,D3DUSAGE_RENDERTARGET,
-                                   D3DFMT_LIN_X8R8G8B8,D3DPOOL_DEFAULT,&scaler))) scaler=NULL;
+                                   D3DFMT_LIN_A8R8G8B8,D3DPOOL_DEFAULT,&scaler))) scaler=NULL;
     scalerW=w; scalerH=h;
 }
 
@@ -162,7 +162,7 @@ static void openEdges() {
     bool ok=SUCCEEDED(g_dev->CreateTexture(w,h,1,D3DUSAGE_RENDERTARGET,
                           D3DFMT_LIN_A8R8G8B8,D3DPOOL_DEFAULT,&corners)) && corners &&
             SUCCEEDED(g_dev->CreateTexture(w,h,1,D3DUSAGE_RENDERTARGET,
-                          D3DFMT_LIN_X8R8G8B8,D3DPOOL_DEFAULT,&doubled)) && doubled &&
+                          D3DFMT_LIN_A8R8G8B8,D3DPOOL_DEFAULT,&doubled)) && doubled &&
             SUCCEEDED(g_dev->CreateTexture(2,2,1,0,D3DFMT_A8R8G8B8,D3DPOOL_MANAGED,&stipple)) && stipple &&
             SUCCEEDED(stipple->LockRect(0,&lock,NULL,0)) && lock.pBits;
     if (ok) {

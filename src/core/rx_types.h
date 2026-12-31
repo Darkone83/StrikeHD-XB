@@ -18,6 +18,9 @@ typedef unsigned __int64 uint64_t;
 #define _SIZE_T_DEFINED
 typedef unsigned int size_t;
 #endif
+#ifndef offsetof
+#define offsetof(type, member) ((size_t)&((type *)0)->member)
+#endif
 #ifndef NULL
 #define NULL 0
 #endif

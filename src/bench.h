@@ -1,4 +1,4 @@
-// Strike HD XB r0.3.7 | GPL-3.0 | Darkone83
+// Strike HD XB r0.3.8 | GPL-3.0 | Darkone83
 #pragma once
 #include "stalls.h"
 namespace bench {

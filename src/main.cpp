@@ -1,4 +1,4 @@
-// Strike HD XB | r0.3.7 | Darkone83
+// Strike HD XB | r0.3.8 | Darkone83
 #include "core/desert_game.h"
 #include <xtl.h>
 #include "platform.h"
@@ -123,7 +123,7 @@ static bool saveFrame(HANDLE f,const char *label,const bench::FrameEvent& e) {
 bool logSnapshot() {
     SnapshotLine line;
     const bench::Timing& t=panel.timing;
-    line.field("r0.3.7 tick=",GetTickCount());
+    line.field("r0.3.8 tick=",GetTickCount());
     line.text(" mode=");
     line.text(panel.mode);
     line.text(panel.screenWide ? " output=16:9" : " output=4:3");
@@ -176,7 +176,7 @@ bool logSnapshot() {
     line.field(" deferred=",a.deferred);
     line.text("\r\n");
     if (!line.ok) return false;
-    HANDLE f=CreateFileA("D:\\strike-r037.log",GENERIC_WRITE,FILE_SHARE_READ,NULL,
+    HANDLE f=CreateFileA("D:\\strike-r038.log",GENERIC_WRITE,FILE_SHARE_READ,NULL,
                          OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
     if (f==INVALID_HANDLE_VALUE) return false;
     bool ok=SetFilePointer(f,0,NULL,FILE_END)!=0xffffffffUL && saveLine(f,line);
@@ -337,7 +337,7 @@ void run() {
             break;
         case ui::Report:
             sampleMemory(); updateStats();
-            status(logSnapshot()?"SAVED  /  STRIKE-R037.LOG":"LOG FAILED  /  CHECK WRITE ACCESS");
+            status(logSnapshot()?"SAVED  /  STRIKE-R038.LOG":"LOG FAILED  /  CHECK WRITE ACCESS");
             break;
         case ui::Test:
             xb::pulse();

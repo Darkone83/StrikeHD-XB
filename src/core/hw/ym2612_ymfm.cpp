@@ -10,18 +10,21 @@ class intf : public ymfm::ymfm_interface {
 public:
     int32_t timer[2] = { -1, -1 };   // remaining clocks, -1 = stopped
     void ymfm_set_timer(uint32_t tnum, int32_t duration) override { timer[tnum] = duration; }
-    void tick(int32_t clocks)
+    bool tick(int32_t clocks)
     {
+        bool fired = false;
         for (int t = 0; t < 2; t++) {
             if (timer[t] < 0) continue;
             timer[t] -= clocks;
             if (timer[t] <= 0) {
                 int32_t over = -timer[t];
                 timer[t] = -1;
+                fired = true;
                 m_engine->engine_timer_expired(t);   // re-arms via ymfm_set_timer
                 if (timer[t] > 0) timer[t] -= over;
             }
         }
+        return fired;
     }
 };
 
@@ -49,11 +52,24 @@ extern "C" void ym_write(int port, uint8_t v) { g_chip->write(port & 3, v); }
 
 extern "C" uint8_t ym_status(void) { return g_chip->read_status(); }
 
-extern "C" void ym_sample(int32_t out[2])
+extern "C" uint32_t ym_quiet(void)
+{
+    uint32_t first = 0xffffffffu;
+    for (int t = 0; t < 2; t++) {
+        if (g_intf->timer[t] < 0) continue;
+        uint32_t n = ((uint32_t)g_intf->timer[t] + 143) / 144;
+        if (!n) n = 1;
+        if (n < first) first = n;
+    }
+    return first;
+}
+
+extern "C" int ym_sample(int32_t out[2])
 {
     ymfm::ym2612::output_data o;
     g_chip->generate(&o, 1);
-    g_intf->tick(144);
+    const bool fired = g_intf->tick(144);
     out[0] = o.data[0];
     out[1] = o.data[1];
+    return fired;
 }

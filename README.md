@@ -2,9 +2,9 @@
 
 # Strike HD XB
 
-**r0.3.7** · Original Xbox · 64 MB target · Title ID `54520026`
+**r0.3.8** · Original Xbox · 64 MB target · Title ID `54520026`
 
-[Build and install](INSTALL.md) · [Prepare your cartridges](tools/README.md) · [Controls](#controls) · [Credits](#credits)
+[Build and install](INSTALL.md) · [Prepare your cartridges](tools/README.md) · [What's new](#whats-new-in-r038) · [Controls](#controls) · [Credits](#credits)
 
 Play **Desert Strike – Return to the Gulf**, **Jungle Strike** and **Urban Strike** from one launcher. Pick a game, change the display settings and switch titles without going back to the dashboard.
 
@@ -13,6 +13,16 @@ Play **Desert Strike – Return to the Gulf**, **Jungle Strike** and **Urban Str
 ![The Strike HD XB launcher with all three games prepared](images/launcher.png)
 
 *Launcher preview with all three slots marked ready. Your build shows which titles you prepared.*
+
+## What's new in r0.3.8
+
+This update cuts the work the Xbox does on each game tick across all three titles. The 68000 core counts down to the next hardware event and accesses work RAM directly. The Z80 can now advance through repeated sound driver loops while respecting interrupts and FM timers. The game clock and audio queue stay the same.
+
+The Sharp and HD Edges scaling paths now use alpha-capable intermediate render targets. Diagnostics writes to `strike-r038.log` on a writable install.
+
+**Updating from r0.3.7?** Keep your prepared collection and [rebuild the solution](INSTALL.md#updating-from-r037). The shared CPU headers changed. The SXP format and title ID are unchanged.
+
+See [validation and performance notes](VALIDATION.md) for the comparison, tests and console checklist.
 
 ## Getting started
 

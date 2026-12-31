@@ -4,6 +4,15 @@
 
 Use a local copy of the repository on your PC. Keep your original cartridges and dumps separate from the checkout. Building creates private files that contain game content, so keep the working copy out of any public or shared sync folder.
 
+## Updating from r0.3.7
+
+1. Update the source in your local checkout. Leave the private `generated` folder in place.
+2. Run `tools\Prepare.cmd --check`. If it fails, run [Prepare](tools/README.md) again with your own supported dump or dumps.
+3. Run `Build-Release.cmd` or choose **Rebuild Solution** with **Release | Win32** selected. The 68000 timing and RAM helpers live in headers used by every translated game. Allow time for a full rebuild.
+4. Deploy the complete [HDD folder or XISO](#4-install-and-play). Open **Diagnostics** and look for **R0.3.8** to confirm which build is running.
+
+The SXP1 format and title ID `0x54520026` are unchanged. If you have only the source files, begin with the setup below. The launcher still requires your own cartridge data and the matching locally generated code.
+
 ## What you need
 
 - Windows with Visual Studio and the **Desktop development with C++** workload, including the x86 tools and Windows SDK. The solution supports the v142, v143 and v145 toolsets. **Release | Win32** is the usual configuration.
@@ -73,7 +82,9 @@ Load `Release\XISO\StrikeHD-XB.iso` as the disc in your configured xemu installa
 
 The launcher tries 720p, 480p and then standard definition as supported by your dashboard and cable. If the TV crops the edges, try **Options → Screen Size → 90% Safe**. **HD Edges** falls back to **Sharp** if the extra render targets or shader are unavailable.
 
-For a timing issue, tap **Back**, open **Diagnostics**, press **B** to clear the counters and resume play. After the issue occurs, return to Diagnostics and press **Right** for Stalls. On a writable HDD install, press **Start** to append a record to `D:\strike-r037.log` in the game folder. On a disc image, take a photo of the readout. Include the game, output mode, filter and whether you used hardware or xemu in an issue report.
+For a timing issue, tap **Back**, open **Diagnostics**, press **B** to clear the counters and resume play. After the issue occurs, return to Diagnostics and press **Right** for Stalls. On a writable HDD install, press **Start** to append a record to `D:\strike-r038.log` in the game folder. On a disc image, take a photo of the readout. Include the game, output mode, filter and whether you used hardware or xemu in an issue report.
+
+Use [Stalls and chip timing](VALIDATION.md#capturing-a-stall) to distinguish a late audio refill from a slow display frame. The [host checks](VALIDATION.md#running-the-tests) are optional and add no dependencies to the Xbox build.
 
 ## Troubleshooting
 

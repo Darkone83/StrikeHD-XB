@@ -89,7 +89,7 @@ void cpu_reset(void)
 static void account_vblank_poll(void)
 {
     uint32_t pc = R.pc;
-    if (g_icount != g_frame_start || g_vint_flag || g_rom_size < 10 ||
+    if (gen_icount() != g_frame_start || g_rom_size < 10 ||
         pc > g_rom_size - 2 || (pc & 1)) return;
     if (g_rom[pc] == 0x67) {
         if (pc < 8 || !R.z) return;
@@ -100,10 +100,7 @@ static void account_vblank_poll(void)
     if (p[0] != 0x08 || p[1] != 0x39 || p[2] || p[3] || p[4] ||
         p[5] != 0xff || p[8] != 0x67 || p[9] != 0xf6) return;
     if (g_ram[(p[6] << 8) | p[7]] & 1) return;
-    uint64_t edge = g_next_vblank < g_next_frame ? g_next_vblank : g_next_frame;
-    if (edge <= g_icount + 1) return;
-    g_icount += (edge - g_icount) & ~(uint64_t)1;
-    R.z = 1;
+    if (gen_skip_pairs()) R.z = 1;
 }
 
 void cpu_run_frame(void)

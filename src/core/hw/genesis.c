@@ -13,10 +13,11 @@ uint16_t g_cram[64], g_vsram[40];
 uint8_t  g_vreg[32];
 uint16_t g_pad_buttons[2];
 
-uint64_t g_icount, g_frame;
-uint64_t g_next_vblank = GEN_VBLANK_START, g_next_frame = GEN_FRAME_INSNS;
+uint64_t g_frame, g_limit;
+int32_t g_run;
+static uint64_t g_next_vblank = GEN_VBLANK_START, g_next_frame = GEN_FRAME_INSNS;
 uint64_t g_frame_start;                       /* icount at the start of this frame */
-int g_in_vblank, g_vint_flag;
+static int g_in_vblank, g_vint_flag;
 void (*gen_frame_cb)(void);
 void (*gen_vblank_cb)(void);
 
@@ -64,6 +65,14 @@ void ds_snapshot_vram(DSFrame *f)
     f->revision = revision;
 }
 
+/* Restart the countdown from the current instruction count. */
+static void arm(uint64_t now)
+{
+    g_limit = g_next_vblank < g_next_frame ? g_next_vblank : g_next_frame;
+    if (g_vint_flag || g_limit < now) g_limit = now;
+    g_run = (int32_t)(g_limit - now);
+}
+
 void gen_reset(void)
 {
     memset(g_ram, 0, sizeof g_ram);
@@ -74,10 +83,11 @@ void gen_reset(void)
     memset(g_cram, 0, sizeof g_cram);
     memset(g_vsram, 0, sizeof g_vsram);
     memset(g_vreg, 0, sizeof g_vreg);
-    g_icount = 0; g_frame = 0;
+    g_frame = 0;
     g_frame_start = 0;
     g_next_vblank = GEN_VBLANK_START; g_next_frame = GEN_FRAME_INSNS;
     g_in_vblank = 0; g_vint_flag = 0;
+    arm(0);
     ctl_pending = dma_fill_pending = vcode = 0;
     vaddr = 0;
     memset(pad_ctrl,0,sizeof pad_ctrl);
@@ -87,7 +97,7 @@ void gen_reset(void)
     snd_reset();
 }
 
-void gen_on_vblank_start(void)
+static void gen_on_vblank_start(void)
 {
     g_in_vblank = 1;
     g_vint_flag = 1;
@@ -97,7 +107,7 @@ void gen_on_vblank_start(void)
     snd_vblank();
 }
 
-void gen_on_frame_start(void)
+static void gen_on_frame_start(void)
 {
     g_in_vblank = 0;
     g_frame++;
@@ -106,6 +116,19 @@ void gen_on_frame_start(void)
     g_next_vblank = g_frame_start + GEN_VBLANK_START;
     snd_sync();
     if (gen_frame_cb) gen_frame_cb();
+}
+
+int gen_instr_event(int sr_mask)
+{
+    /* Callbacks read the count from before this instruction. */
+    uint64_t now = g_limit;
+    g_run = 0;
+    if (now >= g_next_vblank) gen_on_vblank_start();
+    if (now >= g_next_frame) { gen_on_frame_start(); arm(now); return 1; }
+    int take = g_vint_flag && (g_vreg[1] & 0x20) && sr_mask < 6;
+    if (take) g_vint_flag = 0;
+    arm(now + 1);
+    return take;
 }
 
 /* ---------------- VDP ---------------- */
@@ -198,14 +221,14 @@ static uint16_t vdp_status(void)
     uint16_t s = 0x3400 | 0x0200;
     if (g_in_vblank || !(g_vreg[1] & 0x40)) s |= 0x0008;
     if (g_vint_flag) s |= 0x0080;
-    if ((g_icount >> 2) & 1) s |= 0x0004;
+    if ((gen_icount() >> 2) & 1) s |= 0x0004;
     ctl_pending = 0;
     return s;
 }
 
 static uint16_t vdp_hv(void)
 {
-    uint32_t pos = (uint32_t)(g_icount - g_frame_start) % GEN_FRAME_INSNS;
+    uint32_t pos = (uint32_t)(gen_icount() - g_frame_start) % GEN_FRAME_INSNS;
     uint32_t line = pos * 262 / GEN_FRAME_INSNS;
     uint32_t h = (pos * 262 * 171 / GEN_FRAME_INSNS) % 171;
     return (uint16_t)(((line & 0xFF) << 8) | (h & 0xFF));
@@ -235,7 +258,7 @@ static uint8_t pad_read(int p)
 }
 
 /* ---------------- bus ---------------- */
-uint32_t gen_read8(uint32_t a)
+uint32_t gen_bus_read8(uint32_t a)
 {
     a &= 0xFFFFFF;
     if (a < 0x400000) return a < g_rom_size ? g_rom[a] : 0xFF;
@@ -264,7 +287,7 @@ uint32_t gen_read8(uint32_t a)
     return 0xFF;
 }
 
-uint32_t gen_read16(uint32_t a)
+uint32_t gen_bus_read16(uint32_t a)
 {
     a &= 0xFFFFFE;
     if (a < 0x400000) return a + 1 < g_rom_size ? (g_rom[a] << 8) | g_rom[a + 1] : 0xFFFF;
@@ -281,13 +304,13 @@ uint32_t gen_read16(uint32_t a)
     return (gen_read8(a) << 8) | gen_read8(a + 1);
 }
 
-uint32_t gen_read32(uint32_t a)
+uint32_t gen_bus_read32(uint32_t a)
 {
     uint32_t hi = gen_read16(a);
     return (hi << 16) | gen_read16(a + 2);
 }
 
-void gen_write8(uint32_t a, uint32_t v)
+void gen_bus_write8(uint32_t a, uint32_t v)
 {
     a &= 0xFFFFFF; v &= 0xFF;
     if (a >= 0xE00000) { g_ram[a & 0xFFFF] = (uint8_t)v; return; }
@@ -308,7 +331,7 @@ void gen_write8(uint32_t a, uint32_t v)
     }
 }
 
-void gen_write16(uint32_t a, uint32_t v)
+void gen_bus_write16(uint32_t a, uint32_t v)
 {
     a &= 0xFFFFFE; v &= 0xFFFF;
     if (a >= 0xE00000) { g_ram[a & 0xFFFF] = (uint8_t)(v >> 8); g_ram[(a + 1) & 0xFFFF] = (uint8_t)v; return; }
@@ -324,7 +347,7 @@ void gen_write16(uint32_t a, uint32_t v)
     gen_write8(a + 1, v);
 }
 
-void gen_write32(uint32_t a, uint32_t v)
+void gen_bus_write32(uint32_t a, uint32_t v)
 {
     gen_write16(a, v >> 16);
     gen_write16(a + 2, v);

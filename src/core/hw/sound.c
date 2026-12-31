@@ -171,6 +171,8 @@ static uint8_t z_read(void *ud, uint16_t a)
     if (a < 0x8000) return 0xFF;
     uint32_t ma = (S.bank << 15) | (a & 0x7FFF);
     if (ma >= 0xA00000 && ma < 0xA10000) return 0xFF;
+    /* Hardware registers can react to a read or change with time. */
+    if (ma >= 0x400000 && ma < 0xE00000) z80_disturb();
     return (uint8_t)gen_read8(ma);
 }
 
@@ -216,13 +218,13 @@ static inline uint64_t now_mclk(void)
     /* Fixed 20,000 instruction clock. Divide both terms by 40 to keep
      * the fractional frame within 32 bits on Pentium III. */
     return g_frame * SND_FRAME_MCLK +
-           (uint32_t)(g_icount - g_frame_start) * (SND_FRAME_MCLK/40) / (GEN_FRAME_INSNS/40);
+           (uint32_t)(gen_icount() - g_frame_start) * (SND_FRAME_MCLK/40) / (GEN_FRAME_INSNS/40);
 }
 
-static void gen_sample(void)
+static int gen_sample(void)
 {
     int32_t fm[2];
-    ym_sample(fm);
+    int fired = ym_sample(fm);
     int32_t ps = psg_sample(&S.psg);
     int32_t in[2] = { fm[0] * 3 / 4 * fm_gain / 256 + ps * psg_gain / 256,
                       fm[1] * 3 / 4 * fm_gain / 256 + ps * psg_gain / 256 };
@@ -235,35 +237,63 @@ static void gen_sample(void)
     }
     push(in[0], in[1]);
     S.ym_next += SND_SAMPLE_MCLK;
+    return fired;
 }
 
 static int z80_running(void) { return !S.reset && !S.busreq; }
 
+/* Whole Z80 cycles until the sound hardware reaches a later time. Every
+ * event is less than a second away, so 32 bits hold the difference. */
+static uint32_t cycles_to(uint64_t when)
+{
+    if (when <= S.z80_mclk) return 0;
+    uint64_t d = when - S.z80_mclk;
+    return d > 0xf0000000u ? 0x10000000u : ((uint32_t)d + Z80_MCLK - 1) / Z80_MCLK;
+}
+
+/* First cycle at which a timer can change the YM status. */
+static uint32_t status_room(void)
+{
+    uint32_t n = ym_quiet();
+    return n > 100000u ? 0x10000000u : cycles_to(S.ym_next + (uint64_t)(n - 1) * SND_SAMPLE_MCLK);
+}
+
 static void run_to(uint64_t target)
 {
-    while (S.z80_mclk < target) {
+    if (S.z80_mclk >= target) return;
+    /* The 68000 ran since the last call and can have changed sound RAM. */
+    z80_disturb();
+    do {
         if (z80_running()) {
-            unsigned long c0 = S.z.cyc;
-            z80_step(&S.z);
-            S.z80_mclk += (uint64_t)(S.z.cyc - c0) * Z80_MCLK;
+            /* Stop at the next sample or at the end of /INT. A skipped wait
+             * can pass several samples. No register changed in between, so
+             * the loop below produces them all with the same result. */
+            uint32_t horizon = cycles_to(target), stop = cycles_to(S.ym_next);
+            if (S.z.int_pending) {
+                uint32_t end = cycles_to(S.int_end);
+                if (end < horizon) horizon = end;
+            }
+            if (horizon < stop) stop = horizon;
+            if (!stop) stop = 1;
+            S.z80_mclk += (uint64_t)z80_run(&S.z, stop, horizon, status_room) * Z80_MCLK;
         } else {
             S.z80_mclk = target;
         }
         if (S.z.int_pending && S.z80_mclk >= S.int_end) S.z.int_pending = 0;
         if (S.ym_next <= S.z80_mclk) {
+            int fired = 0;
 #if STRIKE_CORE_TIMING
             /* Opt-in only. Normal mode never reads a clock per sample. */
             DSCoreTrace *p = ds_trace;
-            if (p && p->detailed) {
-                unsigned begin = p->now();
-                do { gen_sample(); } while (S.ym_next <= S.z80_mclk);
-                p->mixMs += p->now() - begin;
-                continue;
-            }
+            unsigned begin = p && p->detailed ? p->now() : 0;
 #endif
-            do { gen_sample(); } while (S.ym_next <= S.z80_mclk);
+            do { fired |= gen_sample(); } while (S.ym_next <= S.z80_mclk);
+#if STRIKE_CORE_TIMING
+            if (p && p->detailed) p->mixMs += p->now() - begin;
+#endif
+            if (fired) z80_disturb();
         }
-    }
+    } while (S.z80_mclk < target);
 }
 
 void snd_sync(void)

@@ -69,16 +69,16 @@ void cpu_frame_yield(void);
 #define W16(a, v) gen_write16((a), (v))
 #define W32(a, v) gen_write32((a), (v))
 
-extern uint32_t cpu_cur_pc;
+extern uint32_t cpu_cur_pc; /* valid during gen_instr_event only */
 /* A frame boundary precedes the current instruction, including inside
  * a subroutine or interrupt. No host pointers survive the return. */
 #define TICK(addr) do { \
-    cpu_cur_pc = (addr); \
-    while (gen_instr_tick(R.srh & 7)) { \
+    while (--g_run < 0) { \
+        cpu_cur_pc = (addr); \
+        if (!gen_instr_event(R.srh & 7)) break; \
         if (cpu_end) return; \
         cpu_irq(addr); \
         if (cpu_end) return; \
-        cpu_cur_pc = (addr); \
     } \
 } while (0)
 

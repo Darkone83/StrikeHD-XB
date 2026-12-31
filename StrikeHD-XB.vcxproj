@@ -334,7 +334,7 @@ echo [RXDK] Patching "$(OutDir)$(TargetFileName)"
 "$(RXDK_LIBS)bin\patchSubsystem.exe" -i="$(OutDir)$(TargetFileName)" -s=0x000E
 if errorlevel 1 (echo patchSubsystem.exe failed &amp; exit /b 1)
 echo [RXDK] Creating "$(OutDir)$(TargetName).xbe"
-"$(RXDK_LIBS)bin\imagebld.exe" /in:"$(OutDir)$(TargetFileName)" /out:"$(OutDir)$(TargetName).xbe" /nologo /stack:65536 /debug /nolibwarn /testid:"0x54520026" /testname:"Strike HD XB r0.3.7"
+"$(RXDK_LIBS)bin\imagebld.exe" /in:"$(OutDir)$(TargetFileName)" /out:"$(OutDir)$(TargetName).xbe" /nologo /stack:65536 /debug /nolibwarn /testid:"0x54520026" /testname:"Strike HD XB r0.3.8"
 if errorlevel 1 (echo imagebld.exe failed &amp; exit /b 1)
 if not exist "$(OutDir)$(TargetName).xbe" (echo Missing Xbox output "$(OutDir)$(TargetName).xbe" &amp; exit /b 1)
 for %%F in ("$(OutDir)$(TargetName).xbe") do if %%~zF EQU 0 (echo Empty Xbox output "$(OutDir)$(TargetName).xbe" &amp; exit /b 1)
@@ -427,7 +427,7 @@ if exist "$(ProjectDir)images\titleimage.png" (
     set StrikeArt=/titleimage:"$(OutDir)titleimage.xbx" /defaultsaveimage:"$(OutDir)titleimage.xbx"
 )
 echo [RXDK] Creating "$(OutDir)$(TargetName).xbe"
-"$(RXDK_LIBS)bin\imagebld.exe" /in:"$(OutDir)$(TargetFileName)" /out:"$(OutDir)$(TargetName).xbe" /nologo /stack:65536 /debug /nolibwarn /testid:"0x54520026" /testname:"Strike HD XB r0.3.7" %StrikeArt%
+"$(RXDK_LIBS)bin\imagebld.exe" /in:"$(OutDir)$(TargetFileName)" /out:"$(OutDir)$(TargetName).xbe" /nologo /stack:65536 /debug /nolibwarn /testid:"0x54520026" /testname:"Strike HD XB r0.3.8" %StrikeArt%
 if errorlevel 1 (echo imagebld.exe failed &amp; exit /b 1)
 if not exist "$(OutDir)$(TargetName).xbe" (echo Missing Xbox output "$(OutDir)$(TargetName).xbe" &amp; exit /b 1)
 for %%F in ("$(OutDir)$(TargetName).xbe") do if %%~zF EQU 0 (echo Empty Xbox output "$(OutDir)$(TargetName).xbe" &amp; exit /b 1)

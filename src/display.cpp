@@ -1,4 +1,4 @@
-// Strike HD XB r0.3.7. Proportional glyph atlas and measured layout,
+// Strike HD XB r0.3.8. Proportional glyph atlas and measured layout,
 // following the EOS Updater approach. The game keeps its own pixel grid.
 #include "launcher.h"
 
@@ -180,9 +180,9 @@ struct Pen {
                 text(x,229,"CURRENT PROGRESS WILL END.",white);
                 text(x,259,"KEEP YOUR MISSION PASSWORD.",muted);
             } else if(problem && m.files[id]!=ui::Installed) {
-                text(x,229,"RUN CONVERT-ROMS.CMD",white);
-                text(x,259,"COPY THE DATA FOLDER",muted);
-                text(x,282,"BESIDE DEFAULT.XBE",muted);
+                text(x,229,"RUN PREPARE.CMD IN TOOLS",white);
+                text(x,259,"REBUILD AND COPY THE",muted);
+                text(x,282,"FULL INSTALL FOLDER.",muted);
             } else text(x,229,problem?"RETRY OR CHOOSE A GAME":"CHECKING GAME DATA",white);
             return;
         }
@@ -341,7 +341,7 @@ struct Pen {
         }
         const char *msg=a.port?a.message:"CONNECT A CONTROLLER";
         if(msg) center(m,431,msg,orange,Small);
-        else center(m,431,"STRIKE HD XB  /  R0.3.7",green,Small,1);
+        else center(m,431,"STRIKE HD XB  /  R0.3.8",green,Small,1);
     }
 };
 } // namespace

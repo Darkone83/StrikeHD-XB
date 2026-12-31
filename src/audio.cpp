@@ -1,4 +1,4 @@
-// Strike HD XB r0.3.7. DirectSound setup based on PokeRBXB, GPL-3.0.
+// Strike HD XB r0.3.8. DirectSound setup based on PokeRBXB, GPL-3.0.
 // The sound worker owns the running machine. It never calls D3D. The
 // display thread only reads completed VBlank snapshots under the lock.
 #include <xtl.h>
